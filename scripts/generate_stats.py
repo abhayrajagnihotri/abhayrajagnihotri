@@ -55,10 +55,9 @@ def text(x, y, value, size=15, fill="#c9d1d9", extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{esc(value)}</text>'
 
 
-def card(x, y, w, h, title, icon=""):
+def card(x, y, w, h, title):
     out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>'
-    label = f"{icon} {title}" if icon else title
-    out += text(x + 24, y + 38, label, 17, "#58a6ff", 'font-weight="700"')
+    out += text(x + 24, y + 38, title, 17, "#58a6ff", 'font-weight="700"')
     out += f'<line x1="{x + 24}" y1="{y + 50}" x2="{x + w - 24}" y2="{y + 50}" stroke="#30363d" stroke-width="1"/>'
     return out
 
@@ -134,7 +133,7 @@ def render(user, repos):
 
     # ── Row 1: Developer Score (left) + Monthly Chart (right) ──
     # Developer Score card  (0,0) 530×300
-    o.append(card(10, 10, 530, 300, "Developer Score", "🏆"))
+    o.append(card(10, 10, 530, 300, "Developer Score"))
     rows = [
         ("Contribution Days", active_days, 365, "#58a6ff", "days"),
         ("Community Reach",   followers,    200, "#e3914f", "follows"),
@@ -146,7 +145,7 @@ def render(user, repos):
         o.append(bar_row(34, 80 + i * 55, 492, label, value, display, goal, color))
 
     # Monthly Chart card  (560, 0) 430×300
-    o.append(card(560, 10, 430, 300, "Monthly Chart", "📅"))
+    o.append(card(560, 10, 430, 300, "Monthly Chart"))
     month_names = [
         dt.date.fromisoformat(k + "-01").strftime("%b %y") if i % 2 == 0 else ""
         for i, k in enumerate(keys)
@@ -155,21 +154,21 @@ def render(user, repos):
 
     # ── Row 2: General Statistics (left) + Primary Languages (right) ──
     # General Stats card  (0, 320) 450×330
-    o.append(card(10, 320, 450, 330, "General Statistics", "📊"))
+    o.append(card(10, 320, 450, 330, "General Statistics"))
     stats_rows = [
-        ("⭐", "Total Stars Earned",       total_stars),
-        ("📌", "Contributions (12 mo)",    contribs),
-        ("🔀", "Issues (12 mo)",           issues),
-        ("🔃", "Pull Requests (12 mo)",    prs),
-        ("💾", "Commits (12 mo)",          commits),
+        ("Total Stars Earned",    total_stars),
+        ("Contributions (12 mo)", contribs),
+        ("Issues (12 mo)",        issues),
+        ("Pull Requests (12 mo)", prs),
+        ("Commits (12 mo)",       commits),
     ]
-    for i, (icon, label, value) in enumerate(stats_rows):
+    for i, (label, value) in enumerate(stats_rows):
         ry = 375 + i * 50
-        o.append(text(34, ry, f"{icon}  {label}", 14, "#8b949e"))
+        o.append(text(34, ry, label, 14, "#8b949e"))
         o.append(text(430, ry, f"{value:,}", 16, "#e6edf3", 'text-anchor="end" font-weight="700"'))
 
     # Primary Languages card  (470, 320) 520×330
-    o.append(card(470, 320, 520, 330, "Primary Languages", "🔤"))
+    o.append(card(470, 320, 520, 330, "Primary Languages"))
     # colour bar
     bx = 494.0
     for _, (size, color) in top_langs:
@@ -191,20 +190,20 @@ def render(user, repos):
 
     # Profile Views block
     o.append(f'<rect x="10" y="660" width="{small_w}" height="{small_h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>')
-    o.append(text(34, 695, "👁️  Profile Views", 15, "#58a6ff", 'font-weight="700"'))
+    o.append(text(34, 695, "Profile Views", 15, "#58a6ff", 'font-weight="700"'))
     o.append(f'<line x1="34" y1="705" x2="{10 + small_w - 24}" y2="705" stroke="#30363d" stroke-width="1"/>')
     o.append(text(34, 745, f"{followers} followers watching", 28, "#e6edf3", 'font-weight="700"'))
     o.append(text(34, 762, "community reach on GitHub", 13, "#8b949e"))
 
     # Repo Views block
     o.append(f'<rect x="510" y="660" width="{small_w}" height="{small_h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>')
-    o.append(text(534, 695, "📦  Total Repositories", 15, "#58a6ff", 'font-weight="700"'))
+    o.append(text(534, 695, "Total Repositories", 15, "#58a6ff", 'font-weight="700"'))
     o.append(f'<line x1="534" y1="705" x2="{510 + small_w - 24}" y2="705" stroke="#30363d" stroke-width="1"/>')
     o.append(text(534, 740, f"{repo_count} public repos", 28, "#e6edf3", 'font-weight="700"'))
     o.append(text(534, 762, f"across {len(langs)} languages", 13, "#8b949e"))
 
     # ── Row 4: Contribution Activity full width ──
-    o.append(card(10, 780, 980, 270, "Contribution Activity", "📈"))
+    o.append(card(10, 780, 980, 270, "Contribution Activity"))
     act_labels = [
         dt.date.fromisoformat(d["date"]).strftime("%d %b") if i % 5 == 0 else ""
         for i, d in enumerate(recent)
