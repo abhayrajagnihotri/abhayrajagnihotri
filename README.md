@@ -43,6 +43,18 @@ Ship with care. Measure what matters. Keep improving.
 
 ---
 
+<h2 align="center">⚙️ System Design</h2>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Microservices-FF6B6B?style=for-the-badge&logo=buffer&logoColor=white" alt="Microservices">
+  <img src="https://img.shields.io/badge/REST%20APIs-005571?style=for-the-badge&logo=fastapi&logoColor=white" alt="REST APIs">
+  <img src="https://img.shields.io/badge/Load%20Balancer-F5A623?style=for-the-badge&logo=nginx&logoColor=white" alt="Load Balancer">
+  <img src="https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Kafka">
+  <img src="https://img.shields.io/badge/Caching-00C7B7?style=for-the-badge&logo=redis&logoColor=white" alt="Caching">
+</p>
+
+---
+
 <h2 align="center">📈 Contribution Activity</h2>
 
 <p align="center">

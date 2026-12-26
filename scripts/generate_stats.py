@@ -125,11 +125,11 @@ def render(user, repos):
 
     # Canvas: 1000 x 940
     o = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 940" '
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1070" '
         'font-family="-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif" '
         'role="img" aria-label="GitHub statistics dashboard">',
         # dark background
-        '<rect width="1000" height="940" rx="12" fill="#0d1117"/>',
+        '<rect width="1000" height="1070" rx="12" fill="#0d1117"/>',
     ]
 
     # ── Row 1: Developer Score (left) + Monthly Chart (right) ──
@@ -185,13 +185,31 @@ def render(user, repos):
         o.append(text(lx + 22, ly, name, 14, "#c9d1d9"))
         o.append(text(lx + 220, ly, f"{100 * size / total_lang:.1f}%", 13, "#8b949e", 'text-anchor="end"'))
 
-    # ── Row 3: Contribution Activity full width ──
-    o.append(card(10, 660, 980, 270, "Contribution Activity", "📈"))
+    # ── Row 3: Profile Views + Repo Views small blocks ──
+    small_w = 480
+    small_h = 110
+
+    # Profile Views block
+    o.append(f'<rect x="10" y="660" width="{small_w}" height="{small_h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>')
+    o.append(text(34, 695, "👁️  Profile Views", 15, "#58a6ff", 'font-weight="700"'))
+    o.append(f'<line x1="34" y1="705" x2="{10 + small_w - 24}" y2="705" stroke="#30363d" stroke-width="1"/>')
+    o.append(text(34, 745, "Tracked via shields.io — visit your profile to increment", 13, "#8b949e"))
+    o.append(f'<image x="34" y="718" width="220" height="28" href="https://komarev.com/ghpvc/?username=abhayrajagnihotri&style=for-the-badge&color=58a6ff"/>')
+
+    # Repo Views block
+    o.append(f'<rect x="510" y="660" width="{small_w}" height="{small_h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>')
+    o.append(text(534, 695, "📦  Total Repositories", 15, "#58a6ff", 'font-weight="700"'))
+    o.append(f'<line x1="534" y1="705" x2="{510 + small_w - 24}" y2="705" stroke="#30363d" stroke-width="1"/>')
+    o.append(text(534, 740, f"{repo_count} public repos", 28, "#e6edf3", 'font-weight="700"'))
+    o.append(text(534, 762, f"across {len(langs)} languages", 13, "#8b949e"))
+
+    # ── Row 4: Contribution Activity full width ──
+    o.append(card(10, 780, 980, 270, "Contribution Activity", "📈"))
     act_labels = [
         dt.date.fromisoformat(d["date"]).strftime("%d %b") if i % 5 == 0 else ""
         for i, d in enumerate(recent)
     ]
-    o.append(chart(60, 720, 904, 165, [d["contributionCount"] for d in recent], act_labels))
+    o.append(chart(60, 840, 904, 165, [d["contributionCount"] for d in recent], act_labels))
 
     o.append("</svg>")
     return "\n".join(o)
