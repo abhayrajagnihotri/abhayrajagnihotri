@@ -54,8 +54,8 @@
 <rect x="10" y="660" width="480" height="110" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <text x="34" y="695" font-size="15" fill="#58a6ff" font-weight="700">👁️  Profile Views</text>
 <line x1="34" y1="705" x2="466" y2="705" stroke="#30363d" stroke-width="1"/>
-<text x="34" y="745" font-size="13" fill="#8b949e" >Tracked via shields.io — visit your profile to increment</text>
-<image x="34" y="718" width="220" height="28" href="https://komarev.com/ghpvc/?username=abhayrajagnihotri&style=for-the-badge&color=58a6ff"/>
+<text x="34" y="745" font-size="28" fill="#e6edf3" font-weight="700">4 followers watching</text>
+<text x="34" y="762" font-size="13" fill="#8b949e" >community reach on GitHub</text>
 <rect x="510" y="660" width="480" height="110" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <text x="534" y="695" font-size="15" fill="#58a6ff" font-weight="700">📦  Total Repositories</text>
 <line x1="534" y1="705" x2="966" y2="705" stroke="#30363d" stroke-width="1"/>
