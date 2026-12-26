@@ -63,11 +63,12 @@ def card(x, y, w, h, title, icon=""):
     return out
 
 
-def bar_row(x, y, w, label, value, goal, color, icon=""):
+def bar_row(x, y, w, label, value, display, goal, color, icon=""):
+    """value: numeric for bar calculation. display: string shown as label."""
     filled = int(w * min(value / max(goal, 1), 1))
     label_text = f"{icon}  {label}" if icon else label
     out = text(x, y, label_text, 14, "#8b949e")
-    out += text(x + w, y, value, 14, "#e6edf3", 'text-anchor="end" font-weight="700"')
+    out += text(x + w, y, display, 14, "#e6edf3", 'text-anchor="end" font-weight="700"')
     out += f'<rect x="{x}" y="{y + 8}" width="{w}" height="6" rx="3" fill="#21262d"/>'
     out += f'<rect x="{x}" y="{y + 8}" width="{filled}" height="6" rx="3" fill="{color}"/>'
     return out
@@ -169,15 +170,14 @@ def render(user, repos):
     # Developer Score card  (0,0) 530×300
     o.append(card(10, 10, 530, 300, "Developer Score", "🏆"))
     rows = [
-        ("Contribution Days", active_days, 365, "#58a6ff"),
-        ("Community Reach",   followers,    200, "#e3914f"),
-        ("Public Repos",      repo_count,   50,  "#d0a03c"),
-        ("Language Variety",  len(langs),   15,  "#3fb950"),
+        ("Contribution Days", active_days, 365, "#58a6ff", "days"),
+        ("Community Reach",   followers,    200, "#e3914f", "follows"),
+        ("Public Repos",      repo_count,   50,  "#d0a03c", "repos"),
+        ("Language Variety",  len(langs),   15,  "#3fb950", "langs"),
     ]
-    for i, (label, value, goal, color) in enumerate(rows):
-        suffix = " days" if "Days" in label else (" follows" if "Reach" in label else (" repos" if "Repos" in label else " langs"))
-        display = f"{value}{suffix}"
-        o.append(bar_row(34, 80 + i * 55, 492, label, display, goal, color))
+    for i, (label, value, goal, color, suffix) in enumerate(rows):
+        display = f"{value} {suffix}"
+        o.append(bar_row(34, 80 + i * 55, 492, label, value, display, goal, color))
 
     # Monthly Chart card  (560, 0) 430×300
     o.append(card(560, 10, 430, 300, "Monthly Chart", "📅"))
