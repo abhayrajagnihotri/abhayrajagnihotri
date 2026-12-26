@@ -96,38 +96,6 @@ def chart(x, y, w, h, values, labels):
     return "".join(out)
 
 
-def grade_circle(cx, cy, r, grade, score):
-    """Render a circular grade badge like the second screenshot."""
-    circumference = 2 * 3.14159 * r
-    # score is 0-100
-    filled = circumference * score / 100
-    gap = circumference - filled
-    out = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#21262d" stroke-width="6"/>'
-    out += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#3fb950" stroke-width="6"'
-            f' stroke-dasharray="{filled:.1f} {gap:.1f}" stroke-linecap="round"'
-            f' transform="rotate(-90 {cx} {cy})"/>')
-    out += text(cx, cy - 8, grade, 24, "#3fb950", f'text-anchor="middle" font-weight="700"')
-    out += text(cx, cy + 14, "Rating", 12, "#8b949e", 'text-anchor="middle"')
-    return out
-
-
-def compute_grade(commits, prs, issues, stars, contribs):
-    score = min(100, (
-        commits * 0.015 +
-        prs * 0.5 +
-        issues * 0.3 +
-        stars * 1.5 +
-        contribs * 0.01
-    ))
-    if score >= 90: return "S", score
-    if score >= 75: return "A+", score
-    if score >= 60: return "A", score
-    if score >= 50: return "B+", score
-    if score >= 40: return "B", score
-    if score >= 30: return "C", score
-    return "D", score
-
-
 def render(user, repos):
     cc = user["contributionsCollection"]
     days = [d for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
@@ -154,8 +122,6 @@ def render(user, repos):
     followers = user["followers"]["totalCount"]
     repo_count = user["repositories"]["totalCount"]
     active_days = sum(1 for d in days if d["contributionCount"])
-
-    grade, score = compute_grade(commits, prs, issues, total_stars, contribs)
 
     # Canvas: 1000 x 940
     o = [
@@ -201,9 +167,6 @@ def render(user, repos):
         ry = 375 + i * 50
         o.append(text(34, ry, f"{icon}  {label}", 14, "#8b949e"))
         o.append(text(430, ry, f"{value:,}", 16, "#e6edf3", 'text-anchor="end" font-weight="700"'))
-
-    # Grade circle inside General Stats card
-    o.append(grade_circle(490 - 55, 320 + 165, 46, grade, score))
 
     # Primary Languages card  (470, 320) 520×330
     o.append(card(470, 320, 520, 330, "Primary Languages", "🔤"))
