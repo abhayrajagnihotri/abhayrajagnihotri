@@ -6,6 +6,8 @@
 I work from idea to production, pairing solid backend engineering with a sharp eye for user needs.<br>
 Ship with care. Measure what matters. Keep improving.
 
+![Profile Views](https://komarev.com/ghpvc/?username=abhayrajagnihotri&style=for-the-badge&color=58a6ff&label=Profile+Views)
+
 <img src="./assets/anime-dev.svg" width="260" alt="Anime-style developer coding on a laptop">
 
 <img src="./assets/banner.svg" width="100%" alt="Product engineering: backend, data, risk and product">

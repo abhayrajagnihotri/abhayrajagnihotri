@@ -193,8 +193,8 @@ def render(user, repos):
     o.append(f'<rect x="10" y="660" width="{small_w}" height="{small_h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>')
     o.append(text(34, 695, "👁️  Profile Views", 15, "#58a6ff", 'font-weight="700"'))
     o.append(f'<line x1="34" y1="705" x2="{10 + small_w - 24}" y2="705" stroke="#30363d" stroke-width="1"/>')
-    o.append(text(34, 745, "Tracked via shields.io — visit your profile to increment", 13, "#8b949e"))
-    o.append(f'<image x="34" y="718" width="220" height="28" href="https://komarev.com/ghpvc/?username=abhayrajagnihotri&style=for-the-badge&color=58a6ff"/>')
+    o.append(text(34, 745, f"{followers} followers watching", 28, "#e6edf3", 'font-weight="700"'))
+    o.append(text(34, 762, "community reach on GitHub", 13, "#8b949e"))
 
     # Repo Views block
     o.append(f'<rect x="510" y="660" width="{small_w}" height="{small_h}" rx="16" fill="#161b22" stroke="#30363d" stroke-width="1"/>')
