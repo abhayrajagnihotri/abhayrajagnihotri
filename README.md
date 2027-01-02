@@ -60,6 +60,12 @@ Ship with care. Measure what matters. Keep improving.
 <h2 align="center">📈 Contribution Activity</h2>
 
 <p align="center">
+  <a href="https://github.com/abhayrajagnihotri?tab=overview"><img src="https://img.shields.io/badge/Overall-238636?style=for-the-badge" alt="Overall contributions"></a>
+  &nbsp;
+  <a href="https://github.com/abhayrajagnihotri?tab=overview&amp;from=2027-01-01&amp;to=2027-12-31"><img src="https://img.shields.io/badge/2027-1f6feb?style=for-the-badge" alt="2027 contributions"></a>
+</p>
+
+<p align="center">
   <img width="100%" src="./assets/stats.svg" alt="GitHub statistics, languages and contribution activity">
 </p>
 
