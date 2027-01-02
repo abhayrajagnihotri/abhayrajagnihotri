@@ -24,10 +24,10 @@ jobs:
           content = readme.read_text(encoding="utf-8")
           year = str(datetime.date.today().year)
           pattern = re.compile(
-              r'(<a href="https://github\\.com/abhayrajagnihotri\\?tab=overview&amp;from=)\\d{4}'
-              r'(-01-01&amp;to=)\\d{4}'
-              r'(-12-31"><img src="https://img\\.shields\\.io/badge/)\\d{4}'
-              r'(-1f6feb\\?style=for-the-badge" alt=)"\\d{4}( contributions"></a>)'
+              r'(<a href="https://github\.com/abhayrajagnihotri\?tab=overview&amp;from=)\d{4}'
+              r'(-01-01&amp;to=)\d{4}'
+              r'(-12-31"><img src="https://img\.shields\.io/badge/)\d{4}'
+              r'(-1f6feb\?style=for-the-badge" alt=)"\d{4}( contributions"></a>)'
           )
 
           def current_year_badge(match):
